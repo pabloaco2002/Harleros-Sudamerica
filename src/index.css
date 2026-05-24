@@ -1,0 +1,204 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;700;800;900&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --color-harley-orange: #F25C05;
+  --color-harley-orange-bright: #FF5A00;
+  --color-harley-orange-dark: #B34000;
+  --color-harley-dark: #0A0A0B;
+  --color-harley-dark-card: #121214;
+  --color-harley-dark-input: #1E1E22;
+  --color-harley-gray: #2C2C32;
+  --color-harley-silver: #A0AEC0;
+  --color-harley-chrome: #E2E8F0;
+  
+  --font-sans: 'Inter', sans-serif;
+  --font-display: 'Outfit', 'Montserrat', sans-serif;
+  
+  --shadow-glow-orange: 0 0 15px rgba(242, 92, 5, 0.45);
+  --shadow-glow-orange-lg: 0 0 25px rgba(242, 92, 5, 0.6);
+  --shadow-glow-chrome: 0 0 15px rgba(226, 232, 240, 0.25);
+  
+  --background-image-leather-pattern: radial-gradient(circle, #1a1a1a 10%, transparent 11%);
+}
+
+@layer base {
+  body {
+    @apply bg-harley-dark text-white font-sans antialiased overflow-x-hidden;
+    background-color: #0A0A0B;
+  }
+}
+
+/* Custom Scrollbar for high-end aesthetics */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0A0A0B;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1E1E22;
+  border-radius: 4px;
+  border: 2px solid #0A0A0B;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #F25C05;
+}
+
+/* Glassmorphism custom components */
+.glass-panel {
+  @apply bg-black/40 backdrop-blur-md border border-white/5;
+}
+
+.glass-card {
+  @apply bg-harley-dark-card/70 backdrop-blur-md border border-white/5 hover:border-harley-orange/30 transition-all duration-300;
+}
+
+/* Harley neon/glow effects */
+.glow-text-orange {
+  text-shadow: 0 0 10px rgba(242, 92, 5, 0.5);
+}
+
+.glow-border-orange {
+  box-shadow: 0 0 10px rgba(242, 92, 5, 0.25);
+}
+
+/* Leaflet Map Custom Styling to match Dark-Orange Theme */
+.leaflet-container {
+  background: #121214 !important;
+  font-family: 'Inter', sans-serif;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.leaflet-bar {
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  box-shadow: none !important;
+}
+
+.leaflet-bar a {
+  background-color: #121214 !important;
+  color: #fff !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+.leaflet-bar a:hover {
+  background-color: #F25C05 !important;
+  color: #fff !important;
+}
+
+.leaflet-popup-content-wrapper {
+  background: #121214 !important;
+  color: #fff !important;
+  border: 1px solid rgba(242, 92, 5, 0.3) !important;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.8) !important;
+  border-radius: 0.75rem !important;
+}
+
+.leaflet-popup-tip {
+  background: #121214 !important;
+  border: 1px solid rgba(242, 92, 5, 0.3) !important;
+}
+
+.leaflet-popup-close-button {
+  color: #A0AEC0 !important;
+}
+
+.leaflet-popup-close-button:hover {
+  color: #F25C05 !important;
+}
+
+/* Custom pulsing map marker */
+.map-marker-pulse {
+  position: relative;
+}
+
+.map-marker-pulse::after {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background-color: #F25C05;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #FF5A00;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.map-marker-pulse::before {
+  content: '';
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border: 2px solid #F25C05;
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation: marker-pulse 1.8s infinite ease-out;
+  opacity: 0;
+}
+
+@keyframes marker-pulse {
+  0% {
+    width: 12px;
+    height: 12px;
+    opacity: 0.8;
+  }
+  100% {
+    width: 36px;
+    height: 36px;
+    opacity: 0;
+  }
+}
+
+/* Custom flashing red marker for SOS Roadside Emergency Alerts */
+.map-marker-sos-pulse {
+  position: relative;
+}
+
+.map-marker-sos-pulse::after {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background-color: #EF4444;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #EF4444;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.map-marker-sos-pulse::before {
+  content: '';
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border: 2px solid #EF4444;
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation: marker-pulse-red 1.2s infinite ease-out;
+  opacity: 0;
+}
+
+@keyframes marker-pulse-red {
+  0% {
+    width: 12px;
+    height: 12px;
+    opacity: 0.8;
+  }
+  100% {
+    width: 36px;
+    height: 36px;
+    opacity: 0;
+  }
+}
